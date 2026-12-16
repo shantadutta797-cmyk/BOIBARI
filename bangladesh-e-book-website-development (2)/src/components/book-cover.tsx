@@ -1,0 +1,22 @@
+import type { Book } from "@/lib/types";
+
+function CoverArt({ kind }: { kind: string }) {
+  if (kind === "math") return <svg viewBox="0 0 160 125" aria-hidden="true"><g fill="none" stroke="currentColor" strokeWidth="1.1" opacity=".65"><circle cx="49" cy="42" r="29"/><path d="M49 4v75M11 42h76M28 89l54-63 49 74Z"/><path d="M82 26v74M28 89l103 11M110 15v20m-10-10h20"/><circle cx="121" cy="62" r="16"/><path d="M12 111h136"/></g><path d="m41 69 19-33 20 33Z" fill="currentColor" opacity=".17"/><text x="100" y="119" fontFamily="serif" fontSize="13" fill="currentColor" opacity=".8">a² + b²</text></svg>;
+  if (kind === "science") return <svg viewBox="0 0 160 130" aria-hidden="true"><g fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M80 119V39M80 72C46 73 35 48 37 37c29-3 43 18 43 35ZM81 92c32 0 48-28 46-40-25 0-47 22-46 40ZM81 51C55 34 65 14 80 4c16 12 24 33 1 47Z"/><path d="m80 71-32-24m33 44 35-28m-36-13V17" opacity=".6"/><ellipse cx="80" cy="118" rx="34" ry="5" opacity=".3"/><circle cx="26" cy="88" r="6"/><circle cx="15" cy="68" r="4"/><circle cx="41" cy="74" r="4"/><path d="m17 72 6 11m7 0 8-7"/><circle cx="130" cy="25" r="10"/><path d="M130 10v30m-15-15h30" opacity=".4"/></g></svg>;
+  if (kind === "global") return <svg viewBox="0 0 160 130" aria-hidden="true"><circle cx="83" cy="43" r="28" fill="#ce6e58" opacity=".8"/><g stroke="currentColor" strokeWidth="1" fill="currentColor"><path d="M19 106h125v7H19zM31 99h99v7H31z" opacity=".65"/><path d="M44 99V53h5v46m-5-46h18v46h-5V58H49M69 99V27h5v72m-5-72h27v72h-5V32H74M104 99V53h5v46m-5-46h18v46h-5V58h-8" fillOpacity=".8"/></g><path d="M8 119h144" stroke="currentColor" strokeWidth="1" opacity=".5"/><path d="M10 103c4-14 12-17 17-12m106 8c8-16 14-12 18-7" stroke="currentColor" fill="none" opacity=".65"/></svg>;
+  if (kind === "ict") return <svg viewBox="0 0 160 130" aria-hidden="true"><g fill="none" stroke="currentColor" strokeWidth="1.4"><rect x="47" y="34" width="65" height="54" rx="5"/><rect x="56" y="43" width="47" height="36" rx="2"/><path d="M65 34V17h-22m42 17V8m17 26V22h26M47 46H27V29M47 62H13m34 15H27v27m85-59h25V25m-25 38h37M66 88v23H43m42-23v32m17-32v17h27"/><circle cx="41" cy="17" r="3"/><circle cx="85" cy="8" r="3"/><circle cx="130" cy="22" r="3"/><path d="m71 53-8 8 8 8m17-16 8 8-8 8m-6-18-5 20"/></g></svg>;
+  if (kind === "english") return <svg viewBox="0 0 160 130" aria-hidden="true"><path d="M24 114V49a55 55 0 0 1 110 0v65Z" fill="#deb285" opacity=".4"/><circle cx="104" cy="35" r="17" fill="#be7452"/><path d="M24 94 62 57l29 26 25-18 18 27v22H24Z" fill="#839378"/><path d="M24 105c31-17 55-6 77-15 13-5 22-3 33 3v21H24Z" fill="#617a65"/><path d="M57 116c8-14 22-20 42-21-14 9-20 14-23 21Z" fill="#ebdbbb"/><g fill="none" stroke="#40644f" strokeWidth="1.2"><path d="M44 100V44m0 27c-15 0-18-13-16-19 12-1 16 8 16 19Zm0-11c13 0 16-13 13-18-10 1-13 8-13 18Z"/><path d="m68 30 4-3 4 3m4-10 4-3 4 3"/></g></svg>;
+  return <svg viewBox="0 0 160 130" aria-hidden="true"><circle cx="112" cy="31" r="17" fill="#d8ba77"/><path d="M0 70c20-26 39-10 57-20 31-19 48 2 69-8 20-10 30-2 34 2v86H0Z" fill="#8fa686"/><path d="M0 91c28-29 44-10 62-23 24-15 57 16 98-4v66H0Z" fill="#567e62"/><path d="M103 67C57 78 116 89 66 99s-42 17-34 31h47c-6-12-16-14 15-24s-10-18 28-32Z" fill="#b1c5ab"/><g stroke="#dce4c8" fill="none" strokeWidth="1"><path d="M44 94h25l-5 5H50Z" fill="#dce4c8"/><path d="M57 91V75l10 16ZM22 81V35m0 20C10 51 10 36 22 24c14 13 17 26 0 31Z"/></g><path d="m77 24 4-3 4 3m-20-9 4-3 4 3" stroke="#42674d" fill="none"/></svg>;
+}
+
+export default function BookCover({ book, large = false }: { book: Book; large?: boolean }) {
+  const isEnglish = book.language === "English";
+  const title = isEnglish ? book.title.replace(/\s*\(.*?\)/g, "") : book.titleBn;
+  return <div className={`book-cover cover-${book.cover}${large ? " cover-large" : ""}`} aria-label={`${book.title}, Class ${book.grade} cover illustration`}>
+    <div className="cover-topline"><span>NCTB</span><span>2026</span></div>
+    <div className={`cover-title ${isEnglish ? "cover-title-english" : ""}`}>{title}</div>
+    <div className="cover-class">{isEnglish ? `CLASS ${book.grade}` : `${book.grade.replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[Number(d)])} শ্রেণি`}</div>
+    <div className="cover-illustration"><CoverArt kind={book.cover}/></div>
+    <div className="cover-publisher">{isEnglish ? "NATIONAL CURRICULUM & TEXTBOOK BOARD" : "জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ড"}</div>
+  </div>;
+}
